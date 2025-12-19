@@ -1,0 +1,430 @@
+<!doctype html>
+<html lang="ru">
+
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="theme-color" content="#0b1220" />
+    <title>Yeskendir — Flutter Developer</title>
+    <meta name="description" content="Сайт разработчика. Приложения на Flutter. Контакты и политика конфиденциальности." />
+
+    <style>
+         :root {
+            --bg: #0b1220;
+            --card: rgba(255, 255, 255, .06);
+            --card2: rgba(255, 255, 255, .10);
+            --txt: #eaf0ff;
+            --mut: #a9b6d6;
+            --line: rgba(255, 255, 255, .12);
+            --accent: #7c3aed;
+            --accent2: #22c55e;
+            --shadow: 0 20px 60px rgba(0, 0, 0, .45);
+            --radius: 20px;
+            --max: 1100px;
+        }
+        
+        * {
+            box-sizing: border-box
+        }
+        
+        html,
+        body {
+            height: 100%
+        }
+        
+        body {
+            margin: 0;
+            font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Arial, "Noto Sans", "Helvetica Neue", sans-serif;
+            background: radial-gradient(900px 500px at 15% 10%, rgba(124, 58, 237, .35), transparent 55%), radial-gradient(900px 500px at 85% 0%, rgba(34, 197, 94, .22), transparent 55%), radial-gradient(900px 600px at 80% 90%, rgba(59, 130, 246, .18), transparent 60%), var(--bg);
+            color: var(--txt);
+            line-height: 1.55;
+        }
+        
+        a {
+            color: inherit;
+            text-decoration: none
+        }
+        
+        .wrap {
+            max-width: var(--max);
+            margin: 0 auto;
+            padding: 28px 18px 60px
+        }
+        
+        .topbar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 14px;
+            padding: 14px 16px;
+            background: rgba(255, 255, 255, .06);
+            border: 1px solid var(--line);
+            border-radius: 999px;
+            backdrop-filter: blur(10px);
+            box-shadow: var(--shadow);
+            position: sticky;
+            top: 14px;
+            z-index: 10;
+        }
+        
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-weight: 800;
+            letter-spacing: .2px
+        }
+        
+        .dot {
+            width: 34px;
+            height: 34px;
+            border-radius: 12px;
+            background: linear-gradient(135deg, var(--accent), #3b82f6);
+            display: grid;
+            place-items: center;
+            box-shadow: 0 10px 25px rgba(124, 58, 237, .35);
+            font-size: 18px;
+        }
+        
+        .nav {
+            display: flex;
+            gap: 14px;
+            flex-wrap: wrap;
+            justify-content: flex-end
+        }
+        
+        .nav a {
+            padding: 8px 12px;
+            border-radius: 999px;
+            border: 1px solid transparent;
+            color: var(--mut);
+        }
+        
+        .nav a:hover {
+            border-color: var(--line);
+            color: var(--txt);
+            background: rgba(255, 255, 255, .05)
+        }
+        
+        .hero {
+            display: grid;
+            grid-template-columns: 1.2fr .8fr;
+            gap: 18px;
+            margin-top: 22px;
+        }
+        
+        @media (max-width: 920px) {
+            .hero {
+                grid-template-columns: 1fr
+            }
+            .topbar {
+                position: static
+            }
+        }
+        
+        .card {
+            background: var(--card);
+            border: 1px solid var(--line);
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+            padding: 22px;
+            backdrop-filter: blur(10px);
+        }
+        
+        .title {
+            font-size: 38px;
+            line-height: 1.1;
+            margin: 0 0 10px;
+            font-weight: 900;
+            letter-spacing: -.6px;
+        }
+        
+        .subtitle {
+            margin: 0 0 18px;
+            color: var(--mut);
+            font-size: 16px
+        }
+        
+        .chips {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+            margin: 16px 0 0
+        }
+        
+        .chip {
+            padding: 8px 10px;
+            border-radius: 999px;
+            border: 1px solid var(--line);
+            background: rgba(255, 255, 255, .04);
+            color: var(--mut);
+            font-size: 13px;
+        }
+        
+        .ctaRow {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+            margin-top: 18px
+        }
+        
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            padding: 11px 14px;
+            border-radius: 14px;
+            border: 1px solid var(--line);
+            background: rgba(255, 255, 255, .06);
+            color: var(--txt);
+            font-weight: 700;
+        }
+        
+        .btn:hover {
+            background: rgba(255, 255, 255, .10)
+        }
+        
+        .btn.primary {
+            border-color: rgba(124, 58, 237, .45);
+            background: linear-gradient(135deg, rgba(124, 58, 237, .95), rgba(59, 130, 246, .85));
+        }
+        
+        .btn.primary:hover {
+            filter: brightness(1.05)
+        }
+        
+        .btn.green {
+            border-color: rgba(34, 197, 94, .45);
+            background: linear-gradient(135deg, rgba(34, 197, 94, .9), rgba(16, 185, 129, .75));
+        }
+        
+        .grid3 {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 14px;
+            margin-top: 14px
+        }
+        
+        @media (max-width: 920px) {
+            .grid3 {
+                grid-template-columns: 1fr
+            }
+        }
+        
+        .h2 {
+            margin: 0 0 12px;
+            font-size: 18px;
+            letter-spacing: .2px
+        }
+        
+        .mut {
+            color: var(--mut)
+        }
+        
+        .line {
+            height: 1px;
+            background: var(--line);
+            margin: 14px 0
+        }
+        
+        .kpi {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap
+        }
+        
+        .kpi .box {
+            flex: 1;
+            min-width: 150px;
+            padding: 12px 12px;
+            border-radius: 16px;
+            border: 1px solid var(--line);
+            background: rgba(255, 255, 255, .04);
+        }
+        
+        .kpi .num {
+            font-weight: 900;
+            font-size: 18px
+        }
+        
+        .kpi .lab {
+            color: var(--mut);
+            font-size: 12px
+        }
+        
+        .section {
+            margin-top: 18px
+        }
+        
+        .appCard {
+            border-radius: 18px;
+            border: 1px solid var(--line);
+            background: rgba(255, 255, 255, .04);
+            padding: 16px;
+        }
+        
+        .appTop {
+            display: flex;
+            justify-content: space-between;
+            gap: 12px;
+            flex-wrap: wrap;
+            align-items: flex-start
+        }
+        
+        .appName {
+            font-weight: 900;
+            font-size: 16px;
+            margin: 0
+        }
+        
+        .pill {
+            font-size: 12px;
+            color: var(--mut);
+            border: 1px solid var(--line);
+            padding: 6px 10px;
+            border-radius: 999px;
+            background: rgba(255, 255, 255, .04);
+        }
+        
+        footer {
+            margin-top: 22px;
+            color: var(--mut);
+            font-size: 13px
+        }
+        
+        .small a {
+            color: var(--txt);
+            text-decoration: underline;
+            text-underline-offset: 3px
+        }
+    </style>
+</head>
+
+<body>
+    <div class="wrap">
+
+        <header class="topbar">
+            <div class="brand">
+                <div class="dot">⚡</div>
+                <div>
+                    <div>Yeskendir</div>
+                    <div style="font-size:12px;color:var(--mut);font-weight:600;margin-top:2px;">Flutter Developer • Казахстан</div>
+                </div>
+            </div>
+
+            <nav class="nav">
+                <a href="#about">Обо мне</a>
+                <a href="#apps">Приложения</a>
+                <a href="#contact">Контакты</a>
+                <a href="privacy.html">Privacy</a>
+            </nav>
+        </header>
+
+        <main class="hero">
+            <section class="card" id="about">
+                <h1 class="title">Разрабатываю приложения на Flutter</h1>
+                <p class="subtitle">
+                    Делаю быстрые, аккуратные мобильные продукты: дизайн → Flutter → релиз в Google Play. Сейчас готовлю своё приложение с монетизацией к публикации.
+                </p>
+
+                <div class="ctaRow">
+                    <a class="btn primary" href="#apps">🚀 Мои проекты</a>
+                    <a class="btn green" href="mailto:yeskendiriskakov@gmail.com">✉️ Написать мне</a>
+                    <a class="btn" href="privacy.html">🔒 Политика</a>
+                </div>
+
+                <div class="chips">
+                    <div class="chip">Flutter</div>
+                    <div class="chip">Android (AAB)</div>
+                    <div class="chip">Firebase</div>
+                    <div class="chip">Monetization</div>
+                    <div class="chip">Play Console</div>
+                </div>
+
+                <div class="line"></div>
+
+                <div class="kpi">
+                    <div class="box">
+                        <div class="num">UI/UX</div>
+                        <div class="lab">чистые интерфейсы, удобные сценарии</div>
+                    </div>
+                    <div class="box">
+                        <div class="num">Release</div>
+                        <div class="lab">подпись, версии, AAB, треки теста</div>
+                    </div>
+                    <div class="box">
+                        <div class="num">Stability</div>
+                        <div class="lab">Crash/ANR контроль, улучшения</div>
+                    </div>
+                </div>
+            </section>
+
+            <aside class="card">
+                <h2 class="h2">Коротко обо мне</h2>
+                <p class="mut" style="margin:0;">
+                    Заменишь текст под себя — и сайт готов для вставки в Google Play Console.
+                </p>
+
+                <div class="line"></div>
+
+                <div class="section">
+                    <div class="h2">Что я делаю</div>
+                    <ul class="mut" style="margin:0; padding-left:18px;">
+                        <li>Flutter приложения (Android/iOS)</li>
+                        <li>Подготовка к публикации в Google Play</li>
+                        <li>Интеграция монетизации (покупки/подписки/реклама)</li>
+                        <li>Firebase: Auth / Firestore / Crashlytics</li>
+                    </ul>
+                </div>
+
+                <div class="line"></div>
+
+                <div class="section" id="contact">
+                    <div class="h2">Контакты</div>
+                    <div class="mut">
+                        Email: <a href="mailto:yeskendiriskakov@gmail.com" style="text-decoration:underline; text-underline-offset:3px;">yeskendiriskakov@gmail.com</a><br/> Instagram: <a href="https://instagram.com/goldmangrey" target="_blank" rel="noreferrer"
+                            style="text-decoration:underline; text-underline-offset:3px;">@goldmangrey</a><br/> Telegram: <a href="https://t.me/goldmangrey" target="_blank" rel="noreferrer" style="text-decoration:underline; text-underline-offset:3px;">t.me/goldmangrey</a>
+                    </div>
+                </div>
+            </aside>
+        </main>
+
+        <section class="card" id="apps" style="margin-top:18px;">
+            <h2 class="h2">Приложения</h2>
+            <p class="mut" style="margin-top:0;">
+                Укажи здесь своё приложение (название, что делает, и что внутри по технологиям).
+            </p>
+
+            <div class="grid3">
+                <div class="appCard">
+                    <div class="appTop">
+                        <p class="appName">OtanAI</p>
+                        <span class="pill">Flutter • Firebase</span>
+                    </div>
+                    <p class="mut" style="margin:10px 0 0;">
+                        Обучение и чат-функции. Подготовка к релизу в Google Play, монетизация внутри приложения.
+                    </p>
+                </div>
+
+
+            </div>
+
+            <div class="line"></div>
+
+            <p class="mut small" style="margin:0;">
+                Privacy Policy: <a href="privacy.html">открыть</a> • © <span id="y"></span> Yeskendir
+            </p>
+        </section>
+
+        <footer>
+            <script>
+                document.getElementById("y").textContent = new Date().getFullYear();
+            </script>
+            <div class="mut">
+                Этот сайт сделан для ссылки в Google Play Console (внутренняя информация). Можно расширить позже.
+            </div>
+        </footer>
+    </div>
+</body>
+
+</html>
